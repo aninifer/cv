@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A. Hyun (Annie) Kim | CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #faf8f5;
+      --surface:  #ffffff;
+      --dark:     #1a1a2e;
+      --accent:   #2e5c8a;
+      --accent2:  #4a7fa8;
+      --muted:    #6b7280;
+      --rule:     #d1d8e0;
+      --body:     #2d2d2d;
+      --tag-bg:   #e8f0f8;
+      --tag-text: #2e5c8a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      background: var(--bg);
+      color: var(--body);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    /* ── Side nav ────────────────────────────────── */
+    .sidenav {
+      position: fixed;
+      left: 0; top: 0;
+      width: 200px;
+      height: 100vh;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      background: transparent;
+      z-index: 100;
+      opacity: 0;
+      animation: fadeIn 0.8s 0.6s forwards;
+    }
+
+    .sidenav a {
+      font-family: 'EB Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      padding: 0.2rem 0;
+      border-left: 2px solid transparent;
+      padding-left: 0.75rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .sidenav a:hover,
+    .sidenav a.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    /* ── Main content ────────────────────────────── */
+    .main {
+      margin-left: 200px;
+      max-width: 780px;
+      padding: 3.5rem 3rem 5rem 2.5rem;
+    }
+
+    /* ── Header ──────────────────────────────────── */
+    .header {
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: rise 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 300;
+      color: var(--dark);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .header .subtitle {
+      font-size: 16px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.9rem;
+    }
+
+    .header .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.4rem;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .header .contacts a {
+      color: var(--accent2);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .header .contacts a:hover { border-bottom-color: var(--accent2); }
+
+    /* ── Summary ─────────────────────────────────── */
+    .summary {
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: #444;
+      border-left: 3px solid var(--accent);
+      padding-left: 1.1rem;
+      margin-bottom: 2.5rem;
+      font-style: italic;
+      opacity: 0;
+      animation: fadeIn 0.7s 0.3s forwards;
+    }
+
+    /* ── Sections ────────────────────────────────── */
+    .section {
+      margin-bottom: 2.2rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: rise 0.6s forwards;
+    }
+
+    .section:nth-child(3)  { animation-delay: 0.35s; }
+    .section:nth-child(4)  { animation-delay: 0.42s; }
+    .section:nth-child(5)  { animation-delay: 0.49s; }
+    .section:nth-child(6)  { animation-delay: 0.56s; }
+    .section:nth-child(7)  { animation-delay: 0.63s; }
+    .section:nth-child(8)  { animation-delay: 0.70s; }
+    .section:nth-child(9)  { animation-delay: 0.77s; }
+    .section:nth-child(10) { animation-delay: 0.84s; }
+    .section:nth-child(11) { animation-delay: 0.91s; }
+
+    .section-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── Entries ─────────────────────────────────── */
+    .entry {
+      margin-bottom: 1.4rem;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 16.5px;
+      color: var(--dark);
+    }
+
+    .entry-date {
+      font-size: 14px;
+      color: var(--muted);
+      font-style: italic;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-meta {
+      font-size: 15px;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 0.45rem;
+    }
+
+    .entry-bullets {
+      list-style: none;
+      padding: 0;
+    }
+
+    .entry-bullets li {
+      font-size: 15.5px;
+      padding-left: 1.1rem;
+      position: relative;
+      margin-bottom: 0.25rem;
+      color: var(--body);
+    }
+
+    .entry-bullets li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    /* ── Publications ────────────────────────────── */
+    .pub-list {
+      list-style: none;
+      padding: 0;
+      counter-reset: pubs;
+    }
+
+    .pub-list li {
+      font-size: 15.5px;
+      line-height: 1.7;
+      margin-bottom: 0.8rem;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .pub-list li::before {
+      counter-increment: pubs;
+      content: counter(pubs) ".";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .pub-list .fa { font-style: italic; }
+    .pub-list .fb { font-weight: 600; }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid #c5d9ed;
+      border-radius: 3px;
+      padding: 1px 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+      font-style: normal;
+      letter-spacing: 0.02em;
+      font-family: 'EB Garamond', serif;
+    }
+
+    /* ── Skills grid ──────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      gap: 0.5rem 0;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 9rem 1fr;
+      gap: 0 1rem;
+      font-size: 15.5px;
+    }
+
+    .skill-cat {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 15px;
+      padding-top: 0.1rem;
+    }
+
+    .skill-val { color: var(--body); }
+    .skill-val span { color: var(--muted); }
+
+    /* ── Simple rows (awards, peer review) ──────── */
+    .simple-list {
+      list-style: none;
+      padding: 0;
+    }
+    .simple-list li {
+      font-size: 15.5px;
+      padding-left: 1.1rem;
+      position: relative;
+      margin-bottom: 0.35rem;
+    }
+    .simple-list li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    /* ── Animations ──────────────────────────────── */
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* ── Responsive ──────────────────────────────── */
+    @media (max-width: 860px) {
+      .sidenav { display: none; }
+      .main { margin-left: 0; padding: 2rem 1.5rem; }
+    }
+
+    @media print {
+      .sidenav { display: none; }
+      .main { margin-left: 0; padding: 1rem; max-width: 100%; }
+      .section, .header, .summary { opacity: 1; transform: none; animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Side nav -->
+<nav class="sidenav" id="sidenav">
+  <a href="#education">Education</a>
+  <a href="#research">Research</a>
+  <a href="#publications">Publications</a>
+  <a href="#peer-review">Peer Review</a>
+  <a href="#presentations">Presentations</a>
+  <a href="#teaching">Teaching</a>
+  <a href="#service">Service</a>
+  <a href="#awards">Awards</a>
+  <a href="#skills">Skills</a>
+</nav>
+
+<main class="main">
+
+  <!-- Header -->
+  <header class="header">
+    <h1>A. Hyun (Annie) Kim</h1>
+    <div class="subtitle">PhD Candidate · Computational Biology · University of Pittsburgh</div>
+    <div class="contacts">
+      <a href="mailto:ahk60@pitt.edu">ahk60@pitt.edu</a>
+      <a href="mailto:ahyunk@cmu.edu">ahyunk@cmu.edu</a>
+      <a href="https://aninifer.github.io/cv/" target="_blank">aninifer.github.io/cv</a>
+    </div>
+  </header>
+
+  <!-- Summary -->
+  <p class="summary">
+    PhD candidate in Computational Biology combining quantitative live-cell imaging,
+    single-molecule microscopy, and mechanistic modeling to decode how cells encode
+    inflammatory signals. Experienced in automated microfluidic platforms, image analysis
+    pipelines, and systems-level ODE/stochastic modeling. Seeking to apply computational
+    and experimental skills in a cloud-lab environment where precision, reproducibility,
+    and automation are central.
+  </p>
+
+  <!-- Education -->
+  <section class="section" id="education">
+    <div class="section-title">Education</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Ph.D., Computational Biology (CPCB)</span>
+        <span class="entry-date">Aug 2022 – Dec 2026 (expected)</span>
+      </div>
+      <div class="entry-meta">Carnegie Mellon University &amp; University of Pittsburgh · Pittsburgh, PA</div>
+      <ul class="entry-bullets">
+        <li>Thesis: Receptor-level dynamics of IL-1 and TNF inflammatory signaling</li>
+        <li>Advisors: Robin E. C. Lee, Gengkon Lum</li>
+        <li>Relevant coursework: Intro to Machine Learning (A); Scalable ML (A); Computational Structural Biology (A+); Cellular &amp; Systems Modelling (A+); Biomedical Microfluidics (A); Computational Genomics (A)</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">B.A., Biophysics &nbsp;·&nbsp; B.A., Mathematics</span>
+        <span class="entry-date">Aug 2018 – May 2022</span>
+      </div>
+      <div class="entry-meta">Johns Hopkins University, Krieger School of Arts &amp; Sciences · Baltimore, MD</div>
+      <ul class="entry-bullets">
+        <li>Biophysics: Molecular Biophysics Lab (A); Physics of Cell Biology (A); Modelling the Living Cell (A); Spectroscopy (A); Biological Physics (A)</li>
+        <li>Mathematics: Probability &amp; Statistics (A+); Abstract Algebra (A); Introduction to Topology (A); Mathematical Biology (A); Data Structures (A)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="section" id="research">
+    <div class="section-title">Research Experience</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Graduate Student Researcher</span>
+        <span class="entry-date">Aug 2022 – Present</span>
+      </div>
+      <div class="entry-meta">Robin E. C. Lee Lab, University of Pittsburgh · Pittsburgh, PA</div>
+      <ul class="entry-bullets">
+        <li>Lead experimentalist and analyst on single-molecule imaging of IL-1 receptor signaling — characterized how NEMO recruitment dynamics at individual cytokine-receptor complexes output quantized, affinity-independent signals (<em>Cell Reports</em>, 2025).</li>
+        <li>Designed and executed microfluidic live-cell imaging experiments with dual fluorescent reporters (EGFP-NEMO / mCherry-RelA) to quantify IKK–NF-κB input-output encoding under time-varying cytokine stimulation (<em>Nat. Commun.</em>, 2025).</li>
+        <li>Built MATLAB-based computational pipelines for stochastic (Gillespie) simulation, ODE modeling of ubiquitin chain dynamics, Latin Hypercube Sampling, Pareto optimality analysis, and Jensen-Shannon Divergence-based model selection.</li>
+        <li>Developed image analysis code for detection, tracking, and motion analysis of IKK puncta trajectories from rapid-acquisition live-cell imaging timecourses.</li>
+        <li>Optimized immunofluorescence and non-permeabilized fixed-cell protocols; hands-on experience with deconvolution microscopy (CICERO system), flow cytometry, and RAPP UGA-42 photomanipulation.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Undergraduate Research Assistant</span>
+        <span class="entry-date">Aug 2021 – May 2022</span>
+      </div>
+      <div class="entry-meta">Camley Group, Johns Hopkins University · Baltimore, MD</div>
+      <ul class="entry-bullets">
+        <li>Developed MLE-based model predicting receptor redistribution on spherical cells under external electric fields; derived Cramér-Rao bounds via Fisher information matrix.</li>
+        <li>Wrote and validated MATLAB simulations to verify theoretical galvanotaxis predictions; contributed to published work on physical limits of galvanotaxis (<em>Phys. Rev. E</em>, 2023).</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Undergraduate Research Assistant</span>
+        <span class="entry-date">Aug 2019 – May 2022</span>
+      </div>
+      <div class="entry-meta">Kaiser Lab, Johns Hopkins University · Baltimore, MD</div>
+      <ul class="entry-bullets">
+        <li>Characterized co-translational folding of SelB using single-molecule C-Trap optical tweezers; performed in-vitro translation, handle attachment, and force-distance analysis.</li>
+        <li>Designed and engineered RF3 protein G-domain constructs to probe folding pathways by optical tweezer force spectroscopy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section class="section" id="publications">
+    <div class="section-title">Publications</div>
+    <ol class="pub-list">
+      <li>
+        <span class="fb">Kim AH</span>, Krummenacher B, Yeung J, Koes DR, Lee REC.
+        NEMO recruitment at single cytokine-receptor complexes shows quantized dynamics independent of ligand affinity.
+        <span class="fa">Cell Reports</span>. 2025; DOI: 10.1016/j.celrep.2025.116637.
+        <span class="badge">First author</span>
+      </li>
+      <li>
+        Smeal SW, Mokashi CS, <span class="fb">Kim AH</span>, Chiknas PM, Lee REC.
+        Time-varying stimuli that prolong IKK activation promote nuclear remodeling and mechanistic switching of NF-κB dynamics.
+        <span class="fa">Nature Communications</span>. 2025; 16:7329.
+      </li>
+      <li>
+        <span class="fb">Kim AH</span>, Chiknas PM, Lee REC.
+        Ubiquitin: Not just a one-way ticket to the proteasome, but a therapeutic dial to fine-tune the molecular landscape of disease.
+        <span class="fa">Clinical and Translational Medicine</span>. 2024; 14:e1769.
+        <span class="badge">First author</span>
+      </li>
+      <li>
+        Nwogbaga I, et al.
+        Physical limits on galvanotaxis.
+        <span class="fa">Physical Review E</span>. 2023; 108. DOI: 10.1103/PhysRevE.108.064411.
+      </li>
+    </ol>
+  </section>
+
+  <!-- Peer Review -->
+  <section class="section" id="peer-review">
+    <div class="section-title">Peer Review</div>
+    <ul class="simple-list">
+      <li><em>Cell Reports</em> — ad hoc reviewer, multiple rounds (2024–present)</li>
+    </ul>
+  </section>
+
+  <!-- Presentations -->
+  <section class="section" id="presentations">
+    <div class="section-title">Presentations &amp; Scientific Service</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Annual Department Retreat — Invited Talk</span>
+        <span class="entry-date">Aug 22, 2025</span>
+      </div>
+      <div class="entry-meta">University of Pittsburgh, Dept. of Computational &amp; Systems Biology · Pittsburgh Science Center</div>
+      <ul class="entry-bullets">
+        <li>Delivered 12-minute research talk on ongoing dissertation work.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Moderator — Physical Cell Biology Across Scales Webinar</span>
+        <span class="entry-date">Oct 25, 2025</span>
+      </div>
+      <div class="entry-meta">Biophysical Society, Physical Cell Biology Subgroup · Zoom (virtual)</div>
+      <ul class="entry-bullets">
+        <li>Moderated full-day virtual symposium (10:30 AM–3:00 PM ET); coordinated speakers and managed live Q&amp;A across sessions.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Chair of Logistics &amp; Operations</span>
+        <span class="entry-date">Oct 1, 2025</span>
+      </div>
+      <div class="entry-meta">30th UPitt School of Medicine Graduate Student Research Symposium · Assembly Building, Pittsburgh, PA</div>
+      <ul class="entry-bullets">
+        <li>Co-led operations for flagship student research event: 192 abstracts submitted, 177 posters presented, 300+ graduate student participants.</li>
+        <li>Coordinated 7 student talks, keynote by Dr. Steven Salzberg, the Stephen L. Phillips Outstanding Research Award Talk, and Distinguished Mentor of the Year Talk.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Lightning Talk &amp; Poster — Biological Physics Day</span>
+        <span class="entry-date">Sep 17, 2024</span>
+      </div>
+      <div class="entry-meta">University of Pittsburgh · O'Hara Student Center Ballroom, Pittsburgh, PA</div>
+      <ul class="entry-bullets">
+        <li>Presented ongoing dissertation research on IL-1 receptor signaling dynamics.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Teaching -->
+  <section class="section" id="teaching">
+    <div class="section-title">Teaching Experience</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Guest Lecturer — Bioimaging, Analysis, and Spatial Biology</span>
+        <span class="entry-date">Apr 2025, 2026</span>
+      </div>
+      <div class="entry-meta">University of Pittsburgh, CSB Department · Pittsburgh, PA</div>
+      <ul class="entry-bullets"><li>Graduate-level course teaching basics of biological applications of microscopy.</li></ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Teaching Assistant — Cellular and Systems Modelling</span>
+        <span class="entry-date">Aug – Dec 2023</span>
+      </div>
+      <div class="entry-meta">University of Pittsburgh, CSB Department · Pittsburgh, PA</div>
+      <ul class="entry-bullets"><li>Graduate-level course on mathematical modelling and analysis of biological systems.</li></ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Teaching Assistant — Introduction to Computing</span>
+        <span class="entry-date">Jan 2019 – May 2022</span>
+      </div>
+      <div class="entry-meta">Johns Hopkins University, Biophysics Department · Baltimore, MD</div>
+      <ul class="entry-bullets"><li>Introductory course in Unix, Python, and MATLAB.</li></ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Teaching Assistant — Resilience of Ecological Systems</span>
+        <span class="entry-date">Jan – May 2022</span>
+      </div>
+      <div class="entry-meta">Johns Hopkins University, Environmental Studies · Baltimore, MD</div>
+      <ul class="entry-bullets"><li>Mathematical modelling of ecological system stability.</li></ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">PILOT Leader — Calculus III / Linear Algebra</span>
+        <span class="entry-date">Aug 2020 – May 2022</span>
+      </div>
+      <div class="entry-meta">Johns Hopkins University, Mathematics Department · Baltimore, MD</div>
+      <ul class="entry-bullets"><li>Organized and led weekly collaborative study sessions for enrolled students.</li></ul>
+    </div>
+  </section>
+
+  <!-- Service -->
+  <section class="section" id="service">
+    <div class="section-title">Leadership &amp; Service</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">President, Graduate Student Association</span>
+        <span class="entry-date">Aug 2024 – July 2025</span>
+      </div>
+      <div class="entry-meta">UPitt CPCB Program · Pittsburgh, PA</div>
+      <ul class="entry-bullets">
+        <li>General management and supervision of the affairs of the Graduate Student Association.</li>
+        <li>Responsible for all duties relating to public relations on behalf of the association.</li>
+        <li>Arranged and presided over regular monthly Governing Board meetings.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Senator, Graduate Student Association</span>
+        <span class="entry-date">Aug 2023 – July 2024</span>
+      </div>
+      <div class="entry-meta">UPitt CPCB Program · Pittsburgh, PA</div>
+      <ul class="entry-bullets">
+        <li>Organized Womxn's Lunches to promote the presence of womxn in computational programs and to provide a space for womxn to share their experiences working in STEM.</li>
+        <li>Organized monthly events to encourage community engagement and program-wide bonding.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Awards -->
+  <section class="section" id="awards">
+    <div class="section-title">Awards &amp; Honors</div>
+    <ul class="simple-list">
+      <li><strong>International Student Scholarship</strong>, Johns Hopkins University (2018–2022) — awarded to top 10% of international undergraduates based on merit; covered two-thirds of tuition.</li>
+      <li><strong>Dean's List</strong>, Johns Hopkins University (2019–2022) — GPA ≥ 3.5 across full course loads.</li>
+    </ul>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="section-title">Technical Skills</div>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <span class="skill-cat">Computational</span>
+        <span class="skill-val">MATLAB <span>(ODE/stochastic modeling, LHS, Pareto analysis)</span> · Python <span>(scientific computing, image analysis, ML)</span> · Unix/Bash · Mathematica · Java · C/C++ · PyMOL</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-cat">Wet Laboratory</span>
+        <span class="skill-val">Live-cell &amp; single-molecule fluorescence microscopy · Deconvolution imaging <span>(CICERO)</span> · Microfluidic device design &amp; operation · Flow cytometry · Immunofluorescence · Cell culture <span>(human cell lines)</span> · PCR cloning &amp; genetic engineering · In-vitro transcription &amp; translation · Single-molecule C-Trap optical tweezers · SDS-PAGE · Spectrophotometry</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-cat">Other</span>
+        <span class="skill-val">Microsoft Office Suite · Git · Scientific writing &amp; peer review</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Active nav highlighting
+  const sections = document.querySelectorAll('.section[id]');
+  const navLinks = document.querySelectorAll('.sidenav a');
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector(`.sidenav a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
