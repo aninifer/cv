@@ -45,7 +45,7 @@ Johns Hopkins University, *Dean's List*
 
 ## Research Experience
 
-`Aug 2018 - Now`
+`Aug 2022 - Now`
 Robin E. C. Lee Lab, ***Grad Student Researcher***, University of Pittsburgh
 
 - *Motion analysis of IKK puncta*
@@ -77,6 +77,10 @@ Kaiser Lab, ***Undergrad Research Assistant***, Johns Hopkins University
 
 
 ## Teaching Experience
+`Apr 2025, 2026`
+Bioimaging, Analysis, and Spatial Biology, ***Guest Lecturer***, UPitt CSB Deparment
+
+- *Course description*: Graduate-level course teaching basics of biological applications of microscopy.
 
 `Aug 2023 - Dec 2023`
 Cellular and Systems Modelling, ***Teaching Assistant***, UPitt CSB Department
@@ -107,7 +111,17 @@ Calculus III / Linear Algebra, ***PILOT Leader***, JHU Mathematics Department
 
 ## Related Experience
 
-`Aug 2023 - Now`
+
+
+`Aug 2024 - July 2025`
+Graduate Student Association, ***President***, UPitt CPCB Program
+
+- General management and supervision of the affairs of the Graduate Student Association.
+- Responsible for all duties relating to public relations on behalf of the association.
+- Arranged and presided over regular monthly Governing Board meetings.
+
+
+`Aug 2023 - July 2024`
 Graduate Student Association, ***Senator***, UPitt CPCB Program
 
 - Organized Womxn's lunches to promote the presence of womxn in computational programs, and to provide a space for womxn to share their experiences working in STEM. 
